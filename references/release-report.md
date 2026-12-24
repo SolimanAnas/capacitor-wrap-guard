@@ -8,16 +8,16 @@
 - Rebuild required: yes / no / unknown — evidence:
 - Test profile: device, Android, WebView, launcher, orientation, navigation mode, date
 
-| Gate | Priority | PASS / FAIL / NOT TESTED / N/A | Evidence and next action |
-|---|---|---|---|
-| Exact source/head CI and hosted version | P0 | NOT TESTED | |
-| Existing wrapper sync, actual resources and compile | P0 | NOT TESTED | |
-| Cold/warm launch, navigation, bars/insets | P0 | NOT TESTED | |
-| Offline operation and cache isolation | P0 | NOT TESTED | |
-| Physical device widgets / media / alarms (applicable features) | P0 | NOT TESTED | |
-| Signed in-place upgrade and data retention | P0 | NOT TESTED | |
-| Google Play declarations / pre-launch | P0 | NOT TESTED | |
-| Other applicable regression checks | P1 | NOT TESTED | |
+| Gate                                                           | Priority | PASS / FAIL / NOT TESTED / N/A | Evidence and next action |
+| -------------------------------------------------------------- | -------- | ------------------------------ | ------------------------ |
+| Exact source/head CI and hosted version                        | P0       | NOT TESTED                     |                          |
+| Existing wrapper sync, actual resources and compile            | P0       | NOT TESTED                     |                          |
+| Cold/warm launch, navigation, bars/insets                      | P0       | NOT TESTED                     |                          |
+| Offline operation and cache isolation                          | P0       | NOT TESTED                     |                          |
+| Physical device widgets / media / alarms (applicable features) | P0       | NOT TESTED                     |                          |
+| Signed in-place upgrade and data retention                     | P0       | NOT TESTED                     |                          |
+| Google Play declarations / pre-launch                          | P0       | NOT TESTED                     |                          |
+| Other applicable regression checks                             | P1       | NOT TESTED                     |                          |
 
 **Decision:** HOLD / GO FOR AUTHORIZED TESTING / GO FOR AUTHORIZED PRODUCTION.
 

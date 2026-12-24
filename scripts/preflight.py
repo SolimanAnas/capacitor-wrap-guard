@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import ipaddress
 import json
 import re
 import sys
@@ -23,9 +24,25 @@ def read_inside(root: Path, relative: str) -> str | None:
             return None
         if resolved.stat().st_size > MAX_BYTES:
             return None
-        return resolved.read_text(encoding="utf-8")
+        return resolved.read_text(encoding="utf-8-sig")
     except (OSError, UnicodeError, RuntimeError):
         return None
+
+
+def strip_comments(text: str) -> str:
+    """Drop // and /* */ comments while leaving quoted strings (e.g. URLs) intact."""
+    pattern = r""""(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|//[^\n]*|/\*.*?\*/"""
+    return re.sub(pattern, lambda m: " " if m[0].startswith("/") else m[0], text, flags=re.DOTALL)
+
+
+def is_local_host(host: str) -> bool:
+    if host == "localhost" or host.endswith(".localhost") or host == "10.0.2.2":
+        return True
+    try:
+        address = ipaddress.ip_address(host)
+    except ValueError:
+        return False
+    return address.is_loopback or address.is_unspecified
 
 
 def major(value: object) -> int | None:
@@ -109,7 +126,7 @@ def audit(root: Path) -> dict:
                         emit("BLOCKER", "REMOTE_URL_INVALID", "Remote server URL is not a valid HTTP(S) URL.", file)
                     elif parsed.scheme != "https":
                         emit("BLOCKER", "REMOTE_CLEARTEXT", "Remote wrapper uses HTTP; verify release configuration and resolve insecure transport.", file)
-                    if host in ("localhost", "127.0.0.1", "0.0.0.0", "::1", "10.0.2.2"):
+                    if is_local_host(host):
                         emit("BLOCKER", "REMOTE_LOOPBACK", "Remote URL points to loopback/development host; not a distributable release endpoint.", file)
                     emit("REVIEW", "REMOTE_ARCHITECTURE", "server.url is set; confirm intentional architecture, trusted origin, exact public subpath, bridge compatibility and offline recovery.", file)
                 elif remote is None or remote == "":
@@ -118,16 +135,20 @@ def audit(root: Path) -> dict:
                     if not isinstance(directory, str) or not directory.strip():
                         emit("REVIEW", "WEBDIR_UNKNOWN", "Effective webDir not declared; inspect version-specific default and build output.", file)
                     else:
-                        candidate = (root / directory).resolve()
-                        if not candidate.is_relative_to(root):
-                            emit("BLOCKER", "WEBDIR_OUTSIDE", "webDir resolves outside the selected wrapper root; verify intended build path before sync.", file)
-                        else:
+                        try:
+                            candidate = (root / directory).resolve()
                             index = candidate / "index.html"
-                            safe_index = index.resolve().is_relative_to(root) and index.is_file()
-                            if not safe_index:
-                                emit("REVIEW", "WEBDIR_INDEX_MISSING", "Built index missing; may be expected before the authorized build.", file)
-                            else:
+                            outside = not candidate.is_relative_to(root)
+                            found = not outside and index.resolve().is_relative_to(root) and index.is_file()
+                        except (OSError, ValueError, RuntimeError):
+                            emit("REVIEW", "WEBDIR_UNREADABLE", "webDir is not a usable path; inspect it manually.", file)
+                        else:
+                            if outside:
+                                emit("BLOCKER", "WEBDIR_OUTSIDE", "webDir resolves outside the selected wrapper root; verify intended build path before sync.", file)
+                            elif found:
                                 emit("OBSERVED", "WEBDIR_INDEX_FOUND", "Built index exists; verify exact web revision and packaged assets.", file)
+                            else:
+                                emit("REVIEW", "WEBDIR_INDEX_MISSING", "Built index missing; may be expected before the authorized build.", file)
                 else:
                     emit("REVIEW", "REMOTE_UNKNOWN", "Non-string server.url; inspect effective configuration.", file)
                 if server.get("cleartext") is True:
@@ -135,6 +156,18 @@ def audit(root: Path) -> dict:
                 navigation = server.get("allowNavigation", [])
                 if isinstance(navigation, list) and any(isinstance(v, str) and "*" in v for v in navigation):
                     emit("REVIEW", "NAVIGATION_WILDCARD", "Navigation wildcard present; verify trusted WebView/bridge origin boundaries.", file)
+
+    if config is not None:
+        android = config.get("android")
+        android = android if isinstance(android, dict) else {}
+        for key, code, message in (
+            ("webContentsDebuggingEnabled", "CONFIG_WEBVIEW_DEBUG", "WebView debugging forced on; disable for release builds."),
+            ("allowMixedContent", "CONFIG_MIXED_CONTENT", "Mixed content allowed; Capacitor does not intend this for production."),
+        ):
+            if android.get(key, config.get(key)) is True:
+                emit("REVIEW", code, message, candidates[0])
+        if android.get("path") not in (None, "android"):
+            emit("REVIEW", "ANDROID_PATH_CUSTOM", "Custom android.path set; checks below read the default android/ folder, so verify the actual project.", candidates[0])
 
     manifest = "android/app/src/main/AndroidManifest.xml"
     xml = read_inside(root, manifest)
@@ -169,6 +202,7 @@ def audit(root: Path) -> dict:
     gradles = [(n, t) for n, t in gradles if t is not None]
     if len(gradles) == 1:
         name, text = gradles[0]
+        text = strip_comments(text)
         # Report facts, not values, to avoid disclosing package identifiers.
         if re.search(r'\bapplicationId\s*(?:=\s*)?["\'][^"\']+["\']', text):
             emit("OBSERVED", "APP_ID_LITERAL", "A literal applicationId exists; compare effective variant with installed Play identity.", name)
