@@ -94,6 +94,33 @@ class PreflightTests(unittest.TestCase):
         r = subprocess.run([sys.executable,str(SCRIPT),str(self.root/"missing")],capture_output=True,check=False)
         self.assertEqual(r.returncode,1)
 
+    def test_commented_gradle_values_are_ignored(self):
+        self.write("android/app/build.gradle", "// applicationId 'a.b'\n/* versionCode 5\n*/\n")
+        self.assertTrue({"APP_ID_DYNAMIC", "VERSION_CODE_DYNAMIC"} <= self.codes())
+
+    def test_url_in_string_is_not_a_comment(self):
+        self.write("android/app/build.gradle", "def u = 'https://example.test'; versionCode 4")
+        self.assertIn("VERSION_CODE_LITERAL", self.codes())
+
+    def test_unusable_webdir_does_not_crash(self):
+        for directory in ("a\u0000b", "a" * 5000):
+            self.config({"webDir": directory})
+            codes = self.codes()
+            self.assertTrue(codes & {"WEBDIR_UNREADABLE", "WEBDIR_INDEX_MISSING"})
+
+    def test_bom_config(self):
+        self.write("capacitor.config.json", "\ufeff" + json.dumps({"webDir": "dist"}))
+        self.assertEqual(audit(self.root)["strategy"], "bundled")
+
+    def test_loopback_range(self):
+        for url in ("https://127.0.0.2", "https://[::1]", "https://app.localhost"):
+            self.config({"server": {"url": url}})
+            self.assertIn("REMOTE_LOOPBACK", self.codes(), url)
+
+    def test_release_risk_flags(self):
+        self.config({"webDir": "dist", "android": {"webContentsDebuggingEnabled": True, "allowMixedContent": True, "path": "native"}})
+        self.assertTrue({"CONFIG_WEBVIEW_DEBUG", "CONFIG_MIXED_CONTENT", "ANDROID_PATH_CUSTOM"} <= self.codes())
+
 
 if __name__ == "__main__":
     unittest.main()
