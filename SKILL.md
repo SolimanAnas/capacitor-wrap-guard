@@ -25,16 +25,27 @@ Use the user's real checkout and actual package namespace, not a fixture. Separa
 ## 3. Preflight and release gates
 
 Run the optional read-only triage against the wrapper root for repeatable static findings:
+
 ```sh
 python3 /path/to/capacitor-wrap-guard/scripts/preflight.py /path/to/existing-wrapper
 ```
-It does not execute app code, install dependencies, build, access the network, or prove runtime safety. Review warnings and unknowns manually.
+
+It does not execute app code, install dependencies, build, access the network, or prove runtime safety. It needs Python 3.10+; add `--json` for machine-readable output. If Python is unavailable, make the same checks by hand and say the scanner was not run.
+
+Read the output by level:
+
+- `BLOCKER` (exit code 2): resolve or explain before any release build.
+- `REVIEW`: check manually and record what you found. A JS/TS config is never evaluated, so its `webDir`, `server.url` and debug flags are unchecked until you read the file.
+- `OBSERVED`: a static fact, not a passed gate.
+
+Exit code 0 means no static blocker was found, not that the release is approved.
 
 Read [the 58-point regression matrix](references/pre-wrap-checklist.md). Apply relevant gates; mark irrelevant features N/A with reasons. Read [build and release workflow](references/release-workflow.md) for the real commands and release evidence; check [official sources](references/official-sources.md) for changing Android/Play requirements.
 
 For every affected screen/feature, test the browser and actual WebView where feasible. Test exact-head CI plus native compile when relevant, then physical device behavior for device-specific issues. If unavailable, report NOT TESTED; do not treat simulated insets, a fixture wrapper, a passing screenshot, or a launcher mock as physical-device evidence.
 
 Critical gates include:
+
 - Safe areas on all edges after Back, rotate/fold, cold start, resume and continuous-player navigation.
 - Android Back closes the topmost UI, preserves playback and navigation, and exits normally only from the proper root.
 - Cold and warm native widget intents resolve the correct deployed subpath; real launcher cells and existing instances remain usable.

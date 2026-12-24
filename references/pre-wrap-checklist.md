@@ -3,6 +3,7 @@
 **P0** = mandatory for an applicable release; **P1** = verify or explicitly accept documented risk before publishing. Mark `PASS / FAIL / NOT TESTED / N/A` with evidence and reason. Mandatory checks that are not tested are not passes. Some checks reflect real web-to-native regressions; others are preventive. Do not infer a defect solely because a check exists.
 
 ## A. Candidate and rebuild decision (1–5)
+
 - [ ] 01 P0 — Classify hosted web-only, bundled web, native, or mixed changes. Prove actual strategy and installed bridge compatibility before saying no rebuild.
 - [ ] 02 P0 — Record exact source, deployed web, wrapper and installed candidate versions independently.
 - [ ] 03 P0 — Preserve existing production applicationId, signing identity and native integration; inspect actual wrapper, not a reference fixture.
@@ -10,6 +11,7 @@
 - [ ] 05 P0 — Existing source verification, CI and native compile run on the exact candidate where applicable; retain logs and investigate failures.
 
 ## B. Navigation, system bars and display (6–13)
+
 - [ ] 06 P0 — No top-status-bar overlap or clipping in any reachable route, sticky header, modal, toast or reader; themes, first paint and login/onboarding included.
 - [ ] 07 P0 — Respect all four safe-area edges, not just status bar; gesture and three-button navigation, cutouts and landscape. Zero-inset browser must not gain phantom padding.
 - [ ] 08 P0 — After route changes, Back, resume, orientation/fold and frames, native insets remain correct without double-padding or fallback loss.
@@ -20,6 +22,7 @@
 - [ ] 13 P1 — Installed native wrapper suppresses browser installation prompts where appropriate; standalone browser PWA retains valid install flow and fresh metadata.
 
 ## C. Hosted assets, WebView and resilience (14–24)
+
 - [ ] 14 P0 — Cold start online/offline, flaky connection, reconnect and host outage; explicit loading or error recovery, no blank white screen or infinite spinner.
 - [ ] 15 P0 — Resolve every route, relative asset, worker/wasm, font, language data, API and shared deep link from real origin/subpath. Never send users to localhost or omit a base path.
 - [ ] 16 P0 — Bundled webDir contains correct tested build and index; remote wrapper loads exact approved deployed build rather than assuming local files take effect.
@@ -33,6 +36,7 @@
 - [ ] 24 P1 — Test low storage, slow/older supported devices, oversized assets, renderer recovery, RAM/battery use, long sessions and WebView updates.
 
 ## D. Android notifications, permissions and lifecycle (25–34)
+
 - [ ] 25 P0 — Runtime notification permission allow/deny/revoke and resuming after settings; no unsolicited startup settings prompt.
 - [ ] 26 P0 — Exact-alarm permission off/on and deliberate settings tap; offer truthful fallback and reschedule correctly after state changes.
 - [ ] 27 P0 — Scheduled alerts/reminders/alarms fire under documented conditions; timezone/DST, reboot, battery restrictions and duplicates tested. Force-stop is not ordinary backgrounding.
@@ -45,6 +49,7 @@
 - [ ] 34 P1 — Game/touch/sensor features if applicable: gesture conflicts, accelerometer permissions/recenter, user-initiated audio, pause/resume, frame-rate stability, saved scores and second-device shared links.
 
 ## E. Launcher widgets and media (35–44)
+
 - [ ] 35 P0 — All widget intents open the actual public route/subpath from cold start and warm state; native commands reach the correct existing player.
 - [ ] 36 P0 — Default requested cell sizes and resize ranges on target launcher(s), different grids, font scale, fold and rotation. Metadata alone does not prove actual placement.
 - [ ] 37 P0 — Test existing widgets on in-place upgrade as well as newly added instances; persist provider identities and isolate instance settings.
@@ -57,6 +62,7 @@
 - [ ] 44 P1 — Stream reconnect/fallback, changes to station/track URLs, favorites/recents, offline audio and missing assets without accidental autoplay.
 
 ## F. Data preservation and existing wrapper (45–50)
+
 - [ ] 45 P0 — Signed in-place update from previous distributed version retains settings, bookmarks, favorites, progress, counters, local DB state and downloaded files.
 - [ ] 46 P0 — Browser/TWA-to-WebView storage boundaries: any intended migration user-authorized, explicit, idempotent, verified and cancellable; disclose unsupported transfers.
 - [ ] 47 P0 — Offline saved files open in an app-compatible reader; resume/scroll/zoom/Back and redownload after interruption; no silent destructive cleanup.
@@ -65,6 +71,7 @@
 - [ ] 50 P0 — Never use uninstall, clear-data, dropping/recreating databases, package renaming or project regeneration to make a release test pass.
 
 ## G. Build and distribution (51–58)
+
 - [ ] 51 P0 — Check actual Capacitor core/platform/CLI/plugins lockfile versions and compatible Node/JDK/Gradle/AGP/SDK. Confirm build variant/module, not merely a development fixture.
 - [ ] 52 P0 — Review actual signed candidate's identity/versionCode increase, package, signing continuity, release manifest, native resources and production WebView debug settings; protect credentials.
 - [ ] 53 P0 — Check current Play target API/device category requirements and native 16 KB support/ABI compatibility when applicable; inspect packaged artifacts incl. transitive native libraries.
