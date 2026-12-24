@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
+  <title id="title">Capacitor Wrap Guard — ship Android with confidence</title>
+  <desc id="desc">Navy developer-tool banner with a teal shield and three verified release gates, representing a read-only Android release audit.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#071322"/>
+      <stop offset=".55" stop-color="#102b3a"/>
+      <stop offset="1" stop-color="#102137"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#22caa2" stop-opacity=".20"/>
+      <stop offset="1" stop-color="#22caa2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shield" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#64e8c0"/>
+      <stop offset="1" stop-color="#168f82"/>
+    </linearGradient>
+    <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse">
+      <path d="M42 0H0V42" fill="none" stroke="#83dace" stroke-opacity=".065"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="640" rx="26" fill="url(#bg)"/>
+  <rect width="1280" height="640" rx="26" fill="url(#grid)"/>
+  <ellipse cx="1050" cy="320" rx="400" ry="310" fill="url(#glow)"/>
+  <rect x="24" y="24" width="1232" height="592" rx="20" fill="none" stroke="#8cbdc6" stroke-opacity=".20"/>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+    <text x="76" y="84" font-size="20" font-weight="700" letter-spacing="2.6" fill="#68e6bb">ANDROID RELEASE ENGINEERING</text>
+    <text x="72" y="186" font-size="68" font-weight="700" fill="#f4fff9">Capacitor</text>
+    <text x="72" y="275" font-size="85" font-weight="700" fill="#f4fff9">Wrap Guard</text>
+    <text x="76" y="337" font-size="31" font-weight="500" fill="#c4d7e0">Stop rebuilding. Start verifying.</text>
+    <path d="M76 368H715" stroke="#91caca" stroke-opacity=".25"/>
+    <g transform="translate(76 395)">
+      <rect width="182" height="55" rx="12" fill="#173d40" stroke="#56cdb0" stroke-opacity=".50"/>
+      <text x="91" y="34" font-size="17" text-anchor="middle" font-weight="700" fill="#a0f4d6">58 release gates</text>
+    </g>
+    <g transform="translate(275 395)">
+      <rect width="206" height="55" rx="12" fill="#173244" stroke="#90aecb" stroke-opacity=".30"/>
+      <text x="103" y="34" font-size="17" text-anchor="middle" font-weight="600" fill="#d5e9f8">Read-only scanner</text>
+    </g>
+    <g transform="translate(498 395)">
+      <rect width="218" height="55" rx="12" fill="#173244" stroke="#90aecb" stroke-opacity=".30"/>
+      <text x="109" y="34" font-size="17" text-anchor="middle" font-weight="600" fill="#d5e9f8">Codex · Claude Code</text>
+    </g>
+    <text x="76" y="527" font-size="20" fill="#b6c9d3">WebView · offline · widgets · signing · Google Play</text>
+    <text x="76" y="570" font-size="18" fill="#76939f">A reusable agent skill for existing Android wrappers.</text>
+  </g>
+  <g transform="translate(840 92)">
+    <rect x="35" y="0" width="248" height="458" rx="38" fill="#07151f" stroke="#73c9bb" stroke-opacity=".46" stroke-width="3"/>
+    <rect x="49" y="14" width="220" height="430" rx="30" fill="#112e3b" stroke="#a4cecf" stroke-opacity=".20"/>
+    <rect x="126" y="26" width="66" height="7" rx="3.5" fill="#4d7a82"/>
+    <path d="M159 78 243 111v80c0 72-38 122-84 147-46-25-84-75-84-147v-80z" fill="#0b2630" stroke="url(#shield)" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M159 96 225 123v68c0 57-29 96-66 120-37-24-66-63-66-120v-68z" fill="url(#shield)" opacity=".09"/>
+    <path d="m112 202 32 32 65-75" fill="none" stroke="#79f1c5" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="159" cy="384" r="21" fill="#0c242e" stroke="#56cdb0" stroke-opacity=".65"/>
+    <path d="m149 384 7 7 13-15" fill="none" stroke="#79f1c5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="111" y="427" width="96" height="4" rx="2" fill="#537481"/>
+  </g>
+</svg>
